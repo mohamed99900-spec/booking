@@ -1,0 +1,23 @@
+{
+  "name": "لمسة ذهبية — حجز مواعيد",
+  "short_name": "لمسة ذهبية",
+  "description": "منصة حجز مواعيد: اختر الخدمة والوقت المناسب واحصل على تأكيد فوري برقم حجز، مع لوحة تحكم كاملة للمالك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#080b11",
+  "theme_color": "#080b11",
+  "categories": ["business", "productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "لوحة المالك", "short_name": "اللوحة", "url": "./#/admin", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
