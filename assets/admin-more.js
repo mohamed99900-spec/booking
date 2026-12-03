@@ -240,8 +240,8 @@
         '<div class="card card-pad"><div class="card-head"><span class="section-title"><span class="bar"></span>بيانات النشاط</span></div>' +
           '<div class="field"><label>اسم النشاط</label><input class="input" name="businessName" value="' + BK.esc(s.businessName) + '"></div>' +
           '<div class="field"><label>الوصف المختصر</label><input class="input" name="tagline" value="' + BK.esc(s.tagline || '') + '"></div>' +
-          '<div class="field"><label>رقم واتساب (بصيغة دولية)</label><input class="input" name="whatsapp" value="' + BK.esc(s.whatsapp) + '" dir="ltr" placeholder="201012345678">' +
-            '<div class="field-hint">مثال: 201012345678 — بدون + أو مسافات</div></div>' +
+          '<div class="field"><label>رقم واتساب (بصيغة دولية)</label><input class="input" name="whatsapp" value="' + BK.esc(s.whatsapp) + '" dir="ltr" placeholder="201000000000">' +
+            '<div class="field-hint">مثال: 201000000000 — بدون + أو مسافات</div></div>' +
           '<div class="field"><label>رقم الهاتف</label><input class="input" name="phone" value="' + BK.esc(s.phone) + '" dir="ltr"></div>' +
           '<div class="field"><label>العنوان</label><input class="input" name="address" value="' + BK.esc(s.address || '') + '"></div>' +
         '</div>' +

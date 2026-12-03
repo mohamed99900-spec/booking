@@ -52,13 +52,13 @@
     var status = hol ? 'إجازة اليوم' : (todayOpen ? 'مفتوح الآن' : 'مغلق اليوم');
     return '<section class="hero"><div class="wrap"><div class="hero-grid">' +
       '<div>' +
-        '<span class="eyebrow"><span class="dot"></span>' + (todayOpen && !hol ? 'نستقبل الحجوزات الآن' : 'الحجز متاح طوال اليوم') + '</span>' +
+        '<span class="eyebrow"><span class="dot"></span>نسخة تجريبية للعرض</span>' +
         '<h1>احجز موعدك في <span class="gold-text">ثوانٍ</span>،<br>بدون انتظار وبدون مكالمات.</h1>' +
-        '<p class="lead">اختر الخدمة والوقت المناسب لك، وسيصل إليك تأكيد فوري برقم حجز. المواعيد محسوبة بدقة من ساعات العمل ومدة كل خدمة، فلا تعارض ولا ازدحام.</p>' +
+        '<p class="lead">جرّب تجربة الحجز كاملة: اختر الخدمة والوقت المناسب، وشاهد رقم الحجز ورسالة التأكيد. في هذه النسخة التجريبية البيانات وهمية ومحفوظة على جهازك فقط، والأوقات محسوبة من ساعات العمل ومدة كل خدمة.</p>' +
         '<div class="hero-chips">' +
-          '<span class="chip-soft">' + BK.icon('checkCircle') + 'تأكيد فوري برقم حجز</span>' +
-          '<span class="chip-soft">' + BK.icon('whatsapp') + 'تأكيد عبر واتساب</span>' +
-          '<span class="chip-soft">' + BK.icon('clock') + 'منع التعارض تلقائيًا</span>' +
+          '<span class="chip-soft">' + BK.icon('checkCircle') + 'رقم حجز يظهر فورًا (تجريبي)</span>' +
+          '<span class="chip-soft">' + BK.icon('whatsapp') + 'رسالة واتساب جاهزة (تجريبي)</span>' +
+          '<span class="chip-soft">' + BK.icon('clock') + 'منع التعارض داخل الجهاز (تجريبي)</span>' +
         '</div>' +
       '</div>' +
       '<aside class="hero-card">' +
@@ -162,7 +162,7 @@
       '<form id="booking-form" novalidate>' +
         '<div class="grid-2">' +
           '<div class="field' + invalid('name') + '"><label for="f-name">الاسم بالكامل <span class="req">*</span></label>' +
-            '<input class="input" id="f-name" name="name" autocomplete="name" placeholder="مثال: محمد أحمد" value="' + BK.esc(f.name) + '" required>' +
+            '<input class="input" id="f-name" name="name" autocomplete="name" placeholder="اكتب اسمك بالكامل" value="' + BK.esc(f.name) + '" required>' +
             '<div class="err">' + BK.esc(e.name || '') + '</div></div>' +
           '<div class="field' + invalid('phone') + '"><label for="f-phone">رقم الموبايل <span class="req">*</span></label>' +
             '<input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + BK.esc(f.phone) + '" required>' +
@@ -191,7 +191,7 @@
       '<div class="sum-line"><span class="k">الوقت</span><span class="v">' + (u.time ? C.fmtTime(u.time) + (end ? ' — ' + C.fmtTime(end) : '') : '<span class="muted">لم يُحدد</span>') + '</span></div>' +
       '<div class="sum-total"><span class="k">الإجمالي</span><span class="v">' + (svc ? C.fmtMoney(svc.price, st.settings.currency) : '—') + '</span></div>' +
       '<button class="btn btn-gold btn-block btn-lg" id="go-submit"' + (ready ? '' : ' disabled') + '>' + (ready ? 'متابعة الحجز' : 'أكمل اختياراتك') + '</button>' +
-      '<div class="sum-note">الحجز مؤكد مباشرة ويظهر في لوحة المالك.<br>يمكنك إلغاؤه قبل الموعد.</div>' +
+      '<div class="sum-note">نسخة تجريبية: الحجز يُحفظ على جهازك ويظهر في لوحة المالك على نفس الجهاز فقط.<br>لا يوجد موعد حقيقي.</div>' +
     '</div></aside>';
   }
 
@@ -205,10 +205,11 @@
           ? '<div class="success-mark" style="background:rgba(231,114,108,.12);border-color:rgba(231,114,108,.35)"><span style="color:var(--danger)">' + BK.icon('x') + '</span></div>' +
             '<h2>تم إلغاء الحجز</h2><p class="sub">يمكنك حجز موعد جديد في أي وقت.</p>'
           : '<div class="success-mark">' + BK.icon('checkCircle') + '</div>' +
-            '<h2>' + (a.status === 'pending' ? 'تم استلام طلب حجزك' : 'تم تأكيد حجزك') + '</h2>' +
-            '<p class="sub">' + (a.status === 'pending' ? 'سنتواصل معك لتأكيد الموعد في أقرب وقت.' : 'ننتظرك في الموعد، وستصلك رسالة تأكيد على واتساب.') + '</p>') +
+            '<h2>' + (a.status === 'pending' ? 'تم استلام طلب حجزك' : 'تم إنشاء الحجز التجريبي') + '</h2>' +
+            '<p class="sub">' + (a.status === 'pending' ? 'نسخة تجريبية: الطلب وهمي ومحفوظ على جهازك فقط.' : 'نسخة تجريبية: هذا رقم حجز وهمي ولا يوجد موعد حقيقي.') + '</p>') +
         '<div class="code-box"><span class="code">' + BK.esc(a.code) + '</span>' +
           '<button type="button" id="copy-code" aria-label="نسخ رقم الحجز">' + BK.icon('copy') + '</button></div>' +
+        '<div class="demo-note">' + BK.icon('alert') + '<span><b>نسخة تجريبية (Demo):</b> رقم الحجز ده وهمي، والبيانات محفوظة على جهازك فقط. الحجز هنا ليس حجزًا حقيقيًا ولا يصل لأي مكان.</span></div>' +
         '<div class="receipt">' +
           '<div class="sum-line"><span class="k">الخدمة</span><span class="v">' + BK.esc(a.serviceName) + '</span></div>' +
           '<div class="sum-line"><span class="k">التاريخ</span><span class="v">' + C.fmtDateLong(a.date) + '</span></div>' +
@@ -337,7 +338,7 @@
     u.done = res.appointment;
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    BK.toast('تم تأكيد حجزك — ' + res.appointment.code, 'ok');
+    BK.toast('تم إنشاء حجز تجريبي — ' + res.appointment.code, 'ok');
   }
 
   /* ---------------- العرض ---------------- */
@@ -345,11 +346,11 @@
     var app = document.getElementById('app');
     var u = ui();
     if (u.done) {
-      app.innerHTML = BK.topbarHTML() + '<main>' + doneHTML() + '</main>' + BK.footHTML();
+      app.innerHTML = BK.demoBarHTML() + BK.topbarHTML() + '<main>' + doneHTML() + '</main>' + BK.footHTML();
       bind();
       return;
     }
-    app.innerHTML = BK.topbarHTML() +
+    app.innerHTML = BK.demoBarHTML() + BK.topbarHTML() +
       '<main>' + heroHTML() + '<div class="wrap">' + stepsHTML() +
         '<div class="booking-grid"><div>' + servicesHTML() + whenHTML() + detailsHTML() + '</div>' + summaryHTML() + '</div>' +
       '</div></main>' + BK.footHTML();

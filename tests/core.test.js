@@ -117,7 +117,7 @@ test('أقصى مدة حجز مقدمًا', () => {
 section('منع التعارض');
 test('الحجز يحجز كل الفتحات المتقاطعة معه', () => {
   const st = makeState();
-  const res = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW);
+  const res = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW);
   assert.equal(res.ok, true);
   assert.equal(res.appointment.status, 'confirmed');
   const r = C.slots(st, DAY, st.services[0], { now: NOW });
@@ -127,48 +127,48 @@ test('الحجز يحجز كل الفتحات المتقاطعة معه', () => 
 });
 test('حجز نفس الوقت مرتين يُرفض', () => {
   const st = makeState();
-  C.createAppointment(st, { serviceId: 's1', date: DAY, time: '12:00', name: 'أحمد محمد', phone: '01012345678' }, NOW);
-  const dup = C.createAppointment(st, { serviceId: 's2', date: DAY, time: '12:30', name: 'سارة علي', phone: '01112345678' }, NOW);
+  C.createAppointment(st, { serviceId: 's1', date: DAY, time: '12:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW);
+  const dup = C.createAppointment(st, { serviceId: 's2', date: DAY, time: '12:30', name: 'عميل تجريبي 2', phone: '01000000002' }, NOW);
   assert.equal(dup.ok, false);
   assert.equal(dup.code, 'conflict');
   assert.equal(st.appointments.length, 1);
 });
 test('التقاطع الجزئي من الجهتين يُرفض', () => {
   const st = makeState();
-  C.createAppointment(st, { serviceId: 's2', date: DAY, time: '11:00', name: 'أحمد محمد', phone: '01012345678' }, NOW); // 11:00-13:00
-  const before = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:30', name: 'سارة علي', phone: '01112345678' }, NOW); // 10:30-11:15
+  C.createAppointment(st, { serviceId: 's2', date: DAY, time: '11:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW); // 11:00-13:00
+  const before = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:30', name: 'عميل تجريبي 2', phone: '01000000002' }, NOW); // 10:30-11:15
   assert.equal(before.code, 'conflict');
-  const inside = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '12:00', name: 'منى حسن', phone: '01212345678' }, NOW);
+  const inside = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '12:00', name: 'عميل تجريبي 3', phone: '01000000003' }, NOW);
   assert.equal(inside.code, 'conflict');
 });
 test('الحجز الملغي لا يمنع الوقت', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
   C.setStatus(st, a.id, 'cancelled', NOW);
   const r = C.slots(st, DAY, st.services[0], { now: NOW });
   assert.ok(r.slots.includes('10:00'));
-  const again = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'سارة علي', phone: '01112345678' }, NOW);
+  const again = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 2', phone: '01000000002' }, NOW);
   assert.equal(again.ok, true);
 });
 test('وقت خارج ساعات العمل يُرفض', () => {
   const st = makeState();
-  const r = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '21:30', name: 'أحمد محمد', phone: '01012345678' }, NOW);
+  const r = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '21:30', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW);
   assert.equal(r.ok, false);
   assert.equal(r.code, 'outside');
 });
 test('التحقق من الاسم والموبايل', () => {
   const st = makeState();
-  assert.equal(C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أح', phone: '01012345678' }, NOW).code, 'name');
-  assert.equal(C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '123' }, NOW).code, 'phone');
-  assert.equal(C.validPhone('+201012345678'), true);
-  assert.equal(C.validPhone('0101234567'), true);
+  assert.equal(C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أح', phone: '01000000001' }, NOW).code, 'name');
+  assert.equal(C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '123' }, NOW).code, 'phone');
+  assert.equal(C.validPhone('+201000000001'), true);
+  assert.equal(C.validPhone('0100000001'), true);
   assert.equal(C.validPhone('abc'), false);
 });
 
 section('الإلغاء وإعادة الجدولة');
 test('إعادة الجدولة تنقل الموعد وتُفرغ الوقت القديم', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
   const r = C.reschedule(st, a.id, DAY, '16:00', NOW);
   assert.equal(r.ok, true);
   assert.equal(a.time, '16:00');
@@ -179,8 +179,8 @@ test('إعادة الجدولة تنقل الموعد وتُفرغ الوقت ا
 });
 test('إعادة الجدولة إلى وقت محجوز تُرفض', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
-  C.createAppointment(st, { serviceId: 's1', date: DAY, time: '13:00', name: 'سارة علي', phone: '01112345678' }, NOW);
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
+  C.createAppointment(st, { serviceId: 's1', date: DAY, time: '13:00', name: 'عميل تجريبي 2', phone: '01000000002' }, NOW);
   const r = C.reschedule(st, a.id, DAY, '13:00', NOW);
   assert.equal(r.ok, false);
   assert.equal(r.code, 'conflict');
@@ -188,12 +188,12 @@ test('إعادة الجدولة إلى وقت محجوز تُرفض', () => {
 });
 test('إعادة الجدولة إلى نفس الموعد تُرفض', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
   assert.equal(C.reschedule(st, a.id, DAY, '10:00', NOW).code, 'same');
 });
 test('لا يمكن إعادة جدولة حجز ملغي', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
   C.setStatus(st, a.id, 'cancelled', NOW);
   assert.equal(C.reschedule(st, a.id, DAY, '11:00', NOW).code, 'cancelled');
 });
@@ -203,7 +203,7 @@ test('أرقام الحجز فريدة وبصيغة البادئة', () => {
   const st = makeState();
   const codes = new Set();
   for (let i = 0; i < 200; i++) {
-    const r = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW);
+    const r = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW);
     if (r.ok) codes.add(r.appointment.code);
   }
   codes.forEach((c) => assert.match(c, /^BK-[A-Z0-9]{5}$/));
@@ -212,8 +212,8 @@ test('أرقام الحجز فريدة وبصيغة البادئة', () => {
 });
 test('الإحصائيات تحسب الإيراد من المؤكد والمكتمل فقط', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
-  C.createAppointment(st, { serviceId: 's2', date: DAY, time: '12:00', name: 'سارة علي', phone: '01112345678' }, NOW);
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
+  C.createAppointment(st, { serviceId: 's2', date: DAY, time: '12:00', name: 'عميل تجريبي 2', phone: '01000000002' }, NOW);
   C.setStatus(st, a.id, 'cancelled', NOW);
   const s = C.stats(st, NOW);
   assert.equal(s.today.total, 2);
@@ -231,7 +231,7 @@ test('normalize يتعامل مع بيانات تالفة', () => {
 });
 test('رسالة واتساب تحتوي رقم الحجز والخدمة', () => {
   const st = makeState();
-  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'أحمد محمد', phone: '01012345678' }, NOW).appointment;
+  const a = C.createAppointment(st, { serviceId: 's1', date: DAY, time: '10:00', name: 'عميل تجريبي 1', phone: '01000000001' }, NOW).appointment;
   const url = C.whatsappUrl(st, a);
   assert.ok(url.startsWith('https://wa.me/201000000000?text='));
   const msg = decodeURIComponent(url.split('text=')[1]);

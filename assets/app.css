@@ -95,6 +95,27 @@ ul { margin: 0; padding: 0; list-style: none; }
 .spacer { flex: 1; }
 .nowrap { white-space: nowrap; }
 
+/* ---------------- شريط النسخة التجريبية ---------------- */
+.demo-bar {
+  background: linear-gradient(90deg, rgba(217, 181, 113, 0.2), rgba(217, 181, 113, 0.05) 55%, rgba(217, 181, 113, 0.16));
+  border-bottom: 1px solid rgba(217, 181, 113, 0.32);
+  position: relative; z-index: 41;
+}
+.demo-bar .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 20px; font-size: 12.5px; font-weight: 600; color: #f3e8ce; line-height: 1.5; }
+.demo-bar .demo-pill {
+  flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+  padding: 3px 9px; border-radius: 999px; color: #1b1305;
+  background: linear-gradient(135deg, #f6e6b8, #d9b571); box-shadow: 0 4px 12px -6px rgba(217, 181, 113, 0.9);
+}
+.demo-note {
+  display: flex; gap: 9px; align-items: flex-start; text-align: start;
+  padding: 11px 13px; border-radius: 12px; margin-bottom: 18px;
+  border: 1px solid rgba(217, 181, 113, 0.3); background: rgba(217, 181, 113, 0.08);
+  font-size: 12px; line-height: 1.7; color: #f0e4c8;
+}
+.demo-note svg { width: 15px; height: 15px; margin-top: 3px; color: var(--gold); flex: none; }
+.demo-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 6px; color: #1b1305; background: linear-gradient(135deg, #f6e6b8, #d9b571); }
+
 /* ---------------- الشريط العلوي ---------------- */
 .topbar {
   position: sticky; top: 0; z-index: 40;
@@ -414,6 +435,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero h1 { font-size: 27px; }
   .hero p.lead { font-size: 14.5px; }
   .topbar .wrap { height: 62px; gap: 10px; }
+  .demo-bar .wrap { padding: 8px 14px; font-size: 11.5px; gap: 8px; }
   .brand-sub { display: none; }
   .topbar-actions .btn-label { display: none; }
   .card-pad, .summary-inner { padding: 16px; }

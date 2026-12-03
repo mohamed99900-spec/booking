@@ -59,7 +59,7 @@
     return '<div class="screen-dash"><div class="dash">' +
       '<nav class="side">' +
         '<div class="side-brand"><span class="brand-mark">' + BK.esc((st.settings.businessName || 'ح').trim().charAt(0)) + '</span>' +
-          '<span><span class="t">' + BK.esc(st.settings.businessName) + '</span><span class="s">لوحة المالك</span></span></div>' +
+          '<span><span class="t">' + BK.esc(st.settings.businessName) + '</span><span class="s">لوحة المالك · تجريبي</span></span></div>' +
         TABS.map(function (t) {
           return '<a class="side-link' + (t.id === tab ? ' active' : '') + '" href="#/admin/' + t.id + '">' + BK.icon(t.icon) + t.label +
             (t.id === 'appointments' && pending ? '<span class="cnt">' + pending + '</span>' : '') + '</a>';

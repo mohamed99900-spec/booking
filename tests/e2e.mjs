@@ -167,6 +167,8 @@ class CDP {
     assert.ok(await exists('.topbar'), 'لا يوجد شريط علوي');
     assert.equal(await count('.service-card'), 5, 'عدد الخدمات');
     assert.ok((await text('.hero h1')).includes('احجز'), 'عنوان الهيرو');
+    const bar = await text('.demo-bar');
+    assert.ok(bar && bar.includes('نسخة تجريبية') && bar.includes('ليس حجزًا حقيقيًا'), 'شريط النسخة التجريبية: ' + bar);
   });
   await shot('01-client-hero');
 
@@ -196,9 +198,9 @@ class CDP {
   await shot('02-client-selected');
 
   await step('تعبئة البيانات وإتمام الحجز', async () => {
-    await type('#f-name', 'محمد فتحي عبد الله');
-    await type('#f-phone', '01098765432');
-    await type('#f-note', 'أول زيارة');
+    await type('#f-name', 'عميل تجريبي 21');
+    await type('#f-phone', '01000000021');
+    await type('#f-note', 'ملاحظة تجريبية');
     await click('#submit-booking');
     await sleep(300);
     assert.ok(await exists('.confirm-card'), 'شاشة التأكيد لم تظهر');
@@ -208,9 +210,11 @@ class CDP {
   await step('شاشة التأكيد تعرض رقم حجز وبيانات صحيحة', async () => {
     assert.match(code1, /^BK-[A-Z0-9]{5}$/, 'صيغة رقم الحجز: ' + code1);
     const receipt = await text('.receipt');
-    assert.ok(receipt.includes('محمد فتحي'), 'اسم العميل');
-    assert.ok(receipt.includes('01098765432'), 'رقم الموبايل');
+    assert.ok(receipt.includes('عميل تجريبي 21'), 'اسم العميل');
+    assert.ok(receipt.includes('01000000021'), 'رقم الموبايل');
     assert.ok(receipt.includes('مؤكد'), 'حالة الحجز');
+    const demoNote = await text('.demo-note');
+    assert.ok(demoNote && demoNote.includes('نسخة تجريبية'), 'تنبيه التجربة بجانب رقم الحجز');
     const wa = await js(`document.querySelector('.btn-wa').href`);
     assert.ok(wa.startsWith('https://wa.me/') && decodeURIComponent(wa).includes(code1), 'رابط واتساب');
   });
@@ -252,7 +256,7 @@ class CDP {
     await click('[data-view="all"]');
     const body = await js('document.body.innerText');
     assert.ok(body.includes(code1), 'رقم الحجز غير ظاهر في اللوحة');
-    assert.ok(body.includes('محمد فتحي عبد الله'));
+    assert.ok(body.includes('عميل تجريبي 21'));
   });
   await shot('05-admin-appointments');
 
@@ -291,8 +295,8 @@ class CDP {
     await click('[data-service="s1"]');
     await click(`[data-date="${day2}"]`);
     await click(`[data-slot="${firstSlot}"]`);
-    await type('#f-name', 'سلمى إبراهيم');
-    await type('#f-phone', '01122334455');
+    await type('#f-name', 'عميل تجريبي 22');
+    await type('#f-phone', '01000000022');
     await click('#submit-booking');
     await sleep(300);
     const receipt = await text('.receipt');

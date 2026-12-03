@@ -217,6 +217,12 @@
   BK.shiftMonth = shiftMonth;
 
   /* ---------------- الشريط العلوي ---------------- */
+  BK.demoBarHTML = function () {
+    return '<div class="demo-bar" role="note"><div class="wrap">' +
+      '<span class="demo-pill">DEMO</span>' +
+      '<span>نسخة تجريبية (Demo) — البيانات وهمية ومحفوظة على جهازك فقط، والحجز هنا ليس حجزًا حقيقيًا.</span>' +
+    '</div></div>';
+  };
   BK.topbarHTML = function () {
     var s = BK.state.settings;
     return '<header class="topbar"><div class="wrap">' +
