@@ -1,5 +1,5 @@
 /* Service Worker — تخزين مؤقت كامل للتطبيق ليعمل بدون إنترنت */
-const VERSION = 'booking-v3';
+const VERSION = 'booking-v4';
 const SHELL = [
   './',
   './index.html',
