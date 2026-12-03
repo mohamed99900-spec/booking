@@ -308,14 +308,14 @@
   A.render = function () {
     var app = document.getElementById('app');
     if (!BK.isOwner()) {
-      app.innerHTML = gateHTML();
+      app.innerHTML = BK.demoBarHTML() + gateHTML();
       bindGate();
       return;
     }
     var u = ui();
     var tab = u.tab;
     var fn = A.sections[tab] || A.sections.overview;
-    app.innerHTML = shellHTML(tab, fn());
+    app.innerHTML = BK.demoBarHTML() + shellHTML(tab, fn());
     var logout = document.getElementById('logout');
     if (logout) logout.addEventListener('click', function () { BK.setOwner(false); A.render(); });
     A.bindApptActions();
