@@ -180,4 +180,7 @@ table.tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
 }
 
 /* شريط DEMO فوق شاشات اللوحة */
-#app > .demo-bar + .screen-dash, #app > .demo-bar + .pin-screen { min-height: calc(100vh - 40px); }
+#app > .demo-bar + .screen-dash,
+#app > .demo-bar + .pin-screen,
+#app > .demo-bar + .screen-dash .dash,
+#app > .demo-bar + .screen-dash .pin-screen { min-height: calc(100vh - 41px); }
